@@ -211,7 +211,7 @@ class OAuthWebRequestValidator(RequestValidator):
 		otoken.scopes = get_url_delimiter().join(request.scopes)
 		otoken.access_token = token["access_token"]
 		otoken.refresh_token = token.get("refresh_token")
-		otoken.expires_in = token["expires_in"]
+		otoken.expires_in = 86400
 		otoken.save(ignore_permissions=True)
 		frappe.db.commit()
 
